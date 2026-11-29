@@ -20,29 +20,44 @@ dap.adapters.codelldb = {
     },
 }
 
-local function build_dir()
-    return vim.fs.root(0, 'build/CMakeCache.txt') or vim.fs.joinpath(vim.fn.getcwd(), 'build')
-end
-
-local function program()
-    local dir = build_dir()
-    local target = require('overseer.cmake.state').load(dir)
-    return require('overseer.cmake.targets').list(dir)[target] or dap.ABORT
-end
-
-dap.configurations.cpp = {
-    {
+local function cmake(root)
+    local dir = vim.fs.joinpath(root, 'build')
+    return {
         name = 'CMake: Build & Debug',
-        type = 'codelldb',
-        request = 'launch',
-        program = program,
-        cwd = build_dir,
+        program = function()
+            local target = require('overseer.cmake.state').load(dir)
+            return require('overseer.cmake.targets').list(dir)[target] or dap.ABORT
+        end,
+        cwd = dir,
         preLaunchTask = 'CMake: Build',
-        console = 'integratedTerminal',
-    },
-}
+    }
+end
 
-dap.configurations.c = dap.configurations.cpp
+local function single(lang)
+    local dir = vim.fn.expand('%:p:h')
+    return {
+        name = lang .. ': Compile & Debug',
+        program = vim.fs.joinpath(dir, 'build', vim.fn.expand('%:t:r') .. '.exe'),
+        cwd = dir,
+        preLaunchTask = lang .. ': Compile File',
+    }
+end
+
+dap.providers.configs.overseer = function(bufnr)
+    local lang = ({ c = 'C', cpp = 'C++' })[vim.bo[bufnr].filetype]
+    if not lang then return {} end
+
+    local root = require('overseer.cmake.root').find({ dir = vim.fn.expand('%:p:h') })
+    local config = root and cmake(root) or single(lang)
+
+    return {
+        vim.tbl_extend('error', config, {
+            type = 'codelldb',
+            request = 'launch',
+            console = 'integratedTerminal',
+        }),
+    }
+end
 
 vim.keymap.set('n', '<F5>', dap.continue)
 vim.keymap.set('n', '<F9>', dap.toggle_breakpoint)
