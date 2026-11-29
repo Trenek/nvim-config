@@ -21,6 +21,9 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
         elseif vim.bo[args.buf].filetype == 'cpp' then
             vim.keymap.set('n', '<leader>oc', ':OverseerRun C++:\\ Compile\\ File<cr>', opts2)
             vim.keymap.set('n', '<leader>or', ':OverseerRun C++:\\ Run\\ File<cr>', opts2)
+        elseif vim.bo[args.buf].filetype == 'c' then
+            vim.keymap.set('n', '<leader>oc', ':OverseerRun C:\\ Compile\\ File<cr>', opts2)
+            vim.keymap.set('n', '<leader>or', ':OverseerRun C:\\ Run\\ File<cr>', opts2)
         end
     end,
 })
