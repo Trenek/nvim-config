@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
             vim.keymap.set('n', '<leader>oc', ':OverseerRun CMake:\\ Configure<cr>', opts2)
             vim.keymap.set('n', '<leader>ob', ':OverseerRun CMake:\\ Build<cr>', opts2)
             vim.keymap.set('n', '<leader>or', ':OverseerRun CMake:\\ Run<cr>', opts2)
-            vim.keymap.set('n', '<leader>os', ':OverseerRun CMake:\\ Select Target<cr>', opts2)
+            vim.keymap.set('n', '<leader>os', ':OverseerRun CMake:\\ Select\\ Target<cr>', opts2)
             vim.keymap.set('n', '<leader>op', ':OverseerRun CMake:\\ Purge<cr>', opts2)
         elseif vim.bo[args.buf].filetype == 'cpp' then
             vim.keymap.set('n', '<leader>oc', ':OverseerRun C++:\\ Compile\\ File<cr>', opts2)

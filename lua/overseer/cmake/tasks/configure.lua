@@ -15,13 +15,13 @@ local function getOS()
 	return osname or 'Windows'
 end
 
-local function chooseGenerator(table)
+local function chooseGenerator(tab)
     if getOS() == 'Windows' then
-        table.insert(table, '-G')
-        table.insert(table, 'MinGW Makefiles')
+        table.insert(tab, '-G')
+        table.insert(tab, 'MinGW Makefiles')
     end
 
-    return table
+    return tab
 end
 
 return function(ctx)
