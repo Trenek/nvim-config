@@ -38,6 +38,16 @@ return {
                         cwd = cwd,
                     }
                 end,
+            },
+            {
+                name = 'C++: Purge File',
+                builder = function()
+                    return {
+                        name = 'C++: Purge ' .. name,
+                        cmd = { 'rm', '-f', output },
+                        cwd = cwd,
+                    }
+                end,
             }
         }
     end,
