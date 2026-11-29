@@ -21,7 +21,7 @@ vim.pack.add({
     -- some useful things
     { src = 'https://github.com/theprimeagen/harpoon' },
     { src = 'https://github.com/tpope/vim-fugitive' }, -- Git integration
-    { src = 'https://github.com/Shatur/neovim-tasks' }, -- Building Tool
+    { src = 'https://github.com/stevearc/overseer.nvim' }, -- Building Tool
 
     -- ikonki
     { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
@@ -40,6 +40,11 @@ vim.pack.add({
     { src = 'https://github.com/ajbucci/ipynb.nvim' },
     { src = 'https://github.com/folke/snacks.nvim' }, -- images
     { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
+
+    -- dap
+    { src = 'https://github.com/mfussenegger/nvim-dap' },
+    { src = 'https://github.com/rcarriga/nvim-dap-ui' },
+    { src = 'https://github.com/nvim-neotest/nvim-nio' },
 
     -- lean
     { src = 'https://github.com/Julian/lean.nvim' },
