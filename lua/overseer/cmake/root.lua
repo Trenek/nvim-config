@@ -16,7 +16,8 @@ end
 return {
     find = function(opts)
         local netrw = vim.bo.filetype == "netrw" and vim.b.netrw_curdir
-        local starts = { netrw or opts.dir, vim.fn.getcwd() }
+        local source = vim.fn.expand('%:e') == 'cpp'
+        local starts = { netrw or opts.dir, not source and vim.fn.getcwd() or nil }
 
         for _, dir in ipairs(starts) do
             local root = topmost(dir)
