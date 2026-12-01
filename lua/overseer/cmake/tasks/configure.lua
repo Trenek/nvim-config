@@ -46,7 +46,6 @@ return function(ctx)
                     '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
                 },
                 components = {
-                    { "on_output_quickfix", open_on_exit = "failure" },
                     "default",
                 },
             }

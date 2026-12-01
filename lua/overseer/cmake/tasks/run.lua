@@ -20,7 +20,6 @@ return function(ctx)
                 cmd = { 'cmake', '-E', 'env', program },
                 cwd = ctx.build_dir,
                 components = {
-                    -- { 'open_output', direction = 'horizontal', focus = true, on_start = 'always' },
                     'default',
                 },
             }

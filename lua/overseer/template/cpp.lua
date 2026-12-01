@@ -23,7 +23,6 @@ return {
                         cwd = cwd,
                         strategy = { 'jobstart' },
                         components = {
-                            { 'on_output_quickfix', open_on_exit = 'failure' },
                             'default',
                         },
                     }
