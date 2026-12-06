@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 local build = require('overseer.cmake.tasks.build')
 local run = require('overseer.cmake.tasks.run')
 
@@ -20,5 +22,6 @@ return function(ctx)
                 },
             }
         end,
+        tags = { TAG.BUILD_RUN },
     }
 end

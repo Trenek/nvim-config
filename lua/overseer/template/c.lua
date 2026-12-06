@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 ---@type overseer.TemplateFileProvider
 return {
     condition = { filetype = 'c' },
@@ -27,6 +29,7 @@ return {
                         },
                     }
                 end,
+                tags = { TAG.BUILD },
             },
             {
                 name = 'C: Run File',
@@ -37,6 +40,7 @@ return {
                         cwd = cwd,
                     }
                 end,
+                tags = { TAG.RUN },
             },
             {
                 name = 'C: Purge File',
@@ -47,6 +51,7 @@ return {
                         cwd = cwd,
                     }
                 end,
+                tags = { TAG.PURGE },
             }
         }
     end,

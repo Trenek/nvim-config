@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 return function(ctx)
     return {
         name = 'CMake: Build',
@@ -13,5 +15,6 @@ return function(ctx)
                 },
             }
         end,
+        tags = { TAG.BUILD },
     }
 end

@@ -1,3 +1,4 @@
+local TAG = require('overseer').TAG
 local targets = require('overseer.cmake.targets')
 
 local function getOS()
@@ -50,5 +51,6 @@ return function(ctx)
                 },
             }
         end,
+        tags = { TAG.CONFIGURE },
     }
 end

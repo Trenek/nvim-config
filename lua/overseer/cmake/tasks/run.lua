@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 local state = require('overseer.cmake.state')
 local targets = require('overseer.cmake.targets')
 
@@ -24,5 +26,6 @@ return function(ctx)
                 },
             }
         end,
+        tags = { TAG.RUN },
     }
 end

@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 ---@type overseer.TemplateFileProvider
 return {
     condition = { filetype = 'lisp' },
@@ -14,6 +16,7 @@ return {
                         cmd = { 'sbcl', '--script', file },
                     }
                 end,
+                tags = { TAG.RUN },
             },
         }
     end,

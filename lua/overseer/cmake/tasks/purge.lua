@@ -1,3 +1,5 @@
+local TAG = require('overseer').TAG
+
 return function(ctx)
     return {
         name = 'CMake: Purge',
@@ -15,5 +17,6 @@ return function(ctx)
                 cwd = ctx.root,
             }
         end,
+        tags = { TAG.PURGE },
     }
 end
