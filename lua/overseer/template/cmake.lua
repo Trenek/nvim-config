@@ -14,9 +14,10 @@ return {
         cb({
             require("overseer.cmake.tasks.configure")(ctx),
             require("overseer.cmake.tasks.build")(ctx),
-            require("overseer.cmake.tasks.build_run")(ctx),
+            require("overseer.cmake.tasks.buildRun")(ctx),
             require("overseer.cmake.tasks.run")(ctx),
-            require("overseer.cmake.tasks.select_target")(ctx),
+            require("overseer.cmake.tasks.runArgs")(ctx),
+            require("overseer.cmake.tasks.selectTarget")(ctx),
             require("overseer.cmake.tasks.purge")(ctx),
         })
     end,

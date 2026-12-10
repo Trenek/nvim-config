@@ -1,5 +1,3 @@
-local TAG = require('overseer').TAG
-
 ---@type overseer.TemplateFileProvider
 return {
     condition = { filetype = 'cpp' },
@@ -14,45 +12,19 @@ return {
         local dir = vim.fs.joinpath(cwd, 'build')
         local output = vim.fs.joinpath(dir, vim.fn.fnamemodify(file, ':t:r') .. '.exe')
 
+        local ctx = {
+            file = file,
+            name = name,
+            cwd = cwd,
+            dir = dir,
+            output = output
+        }
+
         cb {
-            {
-                name = 'C++: Compile File',
-                builder = function()
-                    vim.fn.mkdir(dir, 'p')
-                    return {
-                        name = 'C++: Compile ' .. name,
-                        cmd = { 'g++', '-std=c++20', '-Wall', '-Wextra', '-g', file, '-o', output },
-                        cwd = cwd,
-                        strategy = { 'jobstart' },
-                        components = {
-                            'default',
-                        },
-                    }
-                end,
-                tags = { TAG.BUILD },
-            },
-            {
-                name = 'C++: Run File',
-                builder = function()
-                    return {
-                        name = 'C++: Run ' .. name,
-                        cmd = { output },
-                        cwd = cwd,
-                    }
-                end,
-                tags = { TAG.RUN },
-            },
-            {
-                name = 'C++: Purge File',
-                builder = function()
-                    return {
-                        name = 'C++: Purge ' .. name,
-                        cmd = { 'rm', '-f', output },
-                        cwd = cwd,
-                    }
-                end,
-                tags = { TAG.PURGE },
-            }
+            require('overseer.cpp.tasks.compile')(ctx),
+            require('overseer.cpp.tasks.run')(ctx),
+            require('overseer.cpp.tasks.runArgs')(ctx),
+            require('overseer.cpp.tasks.purge')(ctx),
         }
     end,
 }
