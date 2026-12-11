@@ -8,7 +8,7 @@ return function(ctx)
                 name = 'CMake: Build',
                 cmd = { 'cmake' },
                 cwd = ctx.root,
-                args = { '--build', ctx.build_dir, '--target', 'all', '-j', },
+                args = { '--build', ctx.build_dir, '--target', 'all', '-j', tostring(vim.uv.available_parallelism()) },
                 strategy = { "jobstart" },
                 components = {
                     "default",
