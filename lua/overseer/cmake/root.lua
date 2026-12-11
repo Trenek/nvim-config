@@ -15,9 +15,10 @@ end
 
 return {
     find = function(opts)
-        local netrw = vim.bo.filetype == "netrw" and vim.b.netrw_curdir
+        -- A directory listing (dir.lua) searches from the listed directory.
+        local listing = vim.bo.filetype == "directory" and vim.api.nvim_buf_get_name(0)
         local source = vim.list_contains({ 'c', 'cpp' }, vim.fn.expand('%:e') )
-        local starts = { netrw or opts.dir, not source and vim.fn.getcwd() or nil }
+        local starts = { listing or opts.dir, not source and vim.fn.getcwd() or nil }
 
         for _, dir in ipairs(starts) do
             local root = topmost(dir)

@@ -1,5 +1,7 @@
 vim.cmd.packadd('nvim.undotree')
 
+vim.g.loaded_netrwPlugin = 1
+
 vim.pack.add({
     -- telescope
     { src = 'https://github.com/nvim-lua/plenary.nvim' },

@@ -1,6 +1,4 @@
 vim.g.mapleader = ' '
-vim.keymap.set('n', '<leader>pv', vim.cmd.Ex)
-
 vim.keymap.set('n', '<leader>cd', '<cmd>:lcd %:h<cr>')
 
 vim.keymap.set({'n', 'i', 'x'}, '<A-up>', ':move -2<cr>=<Down>')
