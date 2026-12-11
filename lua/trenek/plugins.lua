@@ -35,7 +35,6 @@ vim.pack.add({
     { src = 'https://github.com/folke/which-key.nvim' },
     -- { src = 'https://github.com/dstein64/vim-startuptime' },
 
-    { src = 'https://github.com/stevearc/dressing.nvim' }, -- ładne taski
     { src = 'https://github.com/akinsho/flutter-tools.nvim' },
 
     -- python
