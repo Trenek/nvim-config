@@ -31,7 +31,7 @@ local function button(txt, keybind, sc, keybind_opts)
     }
     if keybind then
         keybind = '<cmd>:' .. keybind .. '<cr>'
-        keybind_opts = vim.F.if_nil(keybind_opts, { noremap = true, silent = true, nowait = true })
+        keybind_opts = vim.nonnil(keybind_opts, { noremap = true, silent = true, nowait = true })
         opts.keymap = { "n", sc, keybind, keybind_opts }
     end
 
