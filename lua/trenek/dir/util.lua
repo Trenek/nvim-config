@@ -47,11 +47,19 @@ local function getModifiedBufferName(path)
 end
 
 local function reloadOtherListings()
-    for _, buf in ipairs(api.nvim_list_bufs()) do
-        if buf ~= api.nvim_get_current_buf() and vim.b[buf].nvim_dir then
-            api.nvim_buf_call(buf, function()
-                vim.cmd('silent keepjumps edit')
-            end)
+    local reload = function()
+        vim.cmd('silent keepjumps edit')
+    end
+
+    for buf in vim.iter(api.nvim_list_bufs()) do
+        local cond = (
+            buf ~= api.nvim_get_current_buf() and
+            vim.b[buf].nvim_dir and
+            doesExists(api.nvim_buf_get_name(buf))
+        )
+
+        if cond then
+            pcall(api.nvim_buf_call, buf, reload)
         end
     end
 end
