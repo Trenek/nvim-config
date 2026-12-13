@@ -57,8 +57,8 @@ local buttons = {
         button(' File Browser', 'Telescope file_browser', '<leader>tb'),
         button(' Colorschemes', 'Telescope colorscheme', '<leader>tc'),
         button(' New File', 'lua require"startup".new_file()', '<leader>nf'),
-        button(' Settings', 'lua vim.cmd.tabnew("Settings") vim.cmd.Ex(vim.fn.stdpath("config"))', 's'),
-        button('󰙴 Edit theme', 'lua vim.cmd.tabnew("Settings") vim.cmd.e(vim.fn.stdpath("config") .. "/after/plugin/alpha.lua")', 't'),
+        button(' Settings', 'lua vim.cmd.tabedit(vim.fn.fnameescape(vim.fn.stdpath("config")))', 's'),
+        button('󰙴 Edit theme', 'lua vim.cmd.tabedit(vim.fn.stdpath("config") .. "/after/plugin/alpha.lua")', 't'),
     },
     opts = {
         spacing = 1,
