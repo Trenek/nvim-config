@@ -20,6 +20,10 @@ vim.pack.add({
     { src = 'https://github.com/neovim/nvim-lspconfig' }, -- lsp default configs
     { src = 'https://github.com/mason-org/mason-lspconfig.nvim' }, -- auto-enabling mason's lsps
 
+    -- dap
+    { src = 'https://github.com/mfussenegger/nvim-dap' },
+    { src = 'https://github.com/igorlfs/nvim-dap-view' },
+
     -- some useful things
     { src = 'https://github.com/chentoast/marks.nvim' }, -- Marks Niceties 
     { src = 'https://github.com/tpope/vim-fugitive' }, -- Git integration
@@ -41,11 +45,6 @@ vim.pack.add({
     { src = 'https://github.com/ajbucci/ipynb.nvim' },
     { src = 'https://github.com/folke/snacks.nvim' }, -- images
     { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
-
-    -- dap
-    { src = 'https://github.com/mfussenegger/nvim-dap' },
-    { src = 'https://github.com/rcarriga/nvim-dap-ui' },
-    { src = 'https://github.com/nvim-neotest/nvim-nio' },
 
     -- lean
     { src = 'https://github.com/Julian/lean.nvim' },
