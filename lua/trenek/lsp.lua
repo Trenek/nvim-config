@@ -59,15 +59,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'qf' },
-    callback = function(event)
-        local opts = { buffer = event.buf, silent = true }
-
-        vim.keymap.set('n', '<cr>', "<cmd>.cc<cr>", opts)
-    end
-})
-
 vim.api.nvim_create_autocmd("BufWritePost", {
   pattern = "*.tex",
   callback = function(args)

@@ -21,7 +21,7 @@ vim.pack.add({
     { src = 'https://github.com/mason-org/mason-lspconfig.nvim' }, -- auto-enabling mason's lsps
 
     -- some useful things
-    { src = 'https://github.com/theprimeagen/harpoon' },
+    { src = 'https://github.com/chentoast/marks.nvim' }, -- Marks Niceties 
     { src = 'https://github.com/tpope/vim-fugitive' }, -- Git integration
     { src = 'https://github.com/stevearc/overseer.nvim' }, -- Building Tool
 
