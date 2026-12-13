@@ -26,6 +26,11 @@ vim.o.termguicolors = true
 
 vim.o.signcolumn = 'yes'
 
+-- split thngs
+vim.o.equalalways = false
+vim.o.winwidth = 1
+vim.o.winheight = 1
+
 -- turn off providers
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
