@@ -51,11 +51,11 @@ end
 local buttons = {
     type = "group",
     val = {
-        button(' Find File', 'Telescope find_files', '<leader>tf'),
-        button('󰍉 Find Word', 'Telescope live_grep', '<leader>tg'),
-        button(' Recent Files', 'Telescope oldfiles', '<leader>to'),
-        button(' File Browser', 'Telescope file_browser', '<leader>tb'),
-        button(' Colorschemes', 'Telescope colorscheme', '<leader>tc'),
+        button(' Find File', nil, '<leader>tf'),
+        button('󰍉 Find Word', nil, '<leader>tg'),
+        button(' Recent Files', nil, '<leader>to'),
+        button(' Colorschemes', nil, '<leader>tc'),
+        button(' File Browser', nil, '-'),
         button(' New File', 'enew | intro', 'nf'),
         button(' Settings', 'lua vim.cmd.tabedit(vim.fn.fnameescape(vim.fn.stdpath("config")))', 's'),
         button('󰙴 Edit theme', 'lua vim.cmd.tabedit(vim.fn.stdpath("config") .. "/after/plugin/alpha.lua")', 't'),

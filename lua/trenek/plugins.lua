@@ -3,16 +3,15 @@ vim.cmd.packadd('nvim.undotree')
 vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add({
-    -- telescope
-    { src = 'https://github.com/nvim-lua/plenary.nvim' },
-    { src = 'https://github.com/nvim-telescope/telescope.nvim' },
-    { src = 'https://github.com/nvim-telescope/telescope-file-browser.nvim' },
-
     -- kolorki
     { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine-moon' },
     { src = 'https://github.com/morhetz/gruvbox' },
     { src = 'https://github.com/folke/tokyonight.nvim' },
     { src = 'https://github.com/Rigellute/shades-of-purple.vim' },
+
+    -- nice interface looks
+    -- wybieracz
+    { src = 'https://github.com/folke/snacks.nvim' },
 
     -- pobieracze
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter' }, -- treesitter parsers
@@ -39,11 +38,8 @@ vim.pack.add({
     { src = 'https://github.com/folke/which-key.nvim' },
     -- { src = 'https://github.com/dstein64/vim-startuptime' },
 
-    { src = 'https://github.com/akinsho/flutter-tools.nvim' },
-
     -- python
     { src = 'https://github.com/ajbucci/ipynb.nvim' },
-    { src = 'https://github.com/folke/snacks.nvim' }, -- images
     { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
 
     -- lean
