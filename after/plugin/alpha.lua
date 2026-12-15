@@ -51,10 +51,10 @@ end
 local buttons = {
     type = "group",
     val = {
-        button(' Find File', nil, '<leader>tf'),
-        button('󰍉 Find Word', nil, '<leader>tg'),
-        button(' Recent Files', nil, '<leader>to'),
-        button(' Colorschemes', nil, '<leader>tc'),
+        button(' Find File', nil, '<leader>pf'),
+        button('󰍉 Find Word', nil, '<leader>pg'),
+        button(' Recent Files', nil, '<leader>pr'),
+        button(' Colorschemes', nil, '<leader>pc'),
         button(' File Browser', nil, '-'),
         button(' New File', 'enew | intro', 'nf'),
         button(' Settings', 'lua vim.cmd.tabedit(vim.fn.fnameescape(vim.fn.stdpath("config")))', 's'),

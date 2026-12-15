@@ -1,6 +1,5 @@
 vim.g.mapleader = ' '
 vim.keymap.set('n', '<leader>cd', '<cmd>:lcd %:h<cr>')
-vim.keymap.set('n', '<leader>tm', '<cmd>:lua Snacks.picker.marks()<cr>')
 
 vim.keymap.set('n', '<A-down>', '<cmd>move +1<cr>=<Down>')
 vim.keymap.set('v', '<A-down>', ":move '>+1<cr>gv=gv")
