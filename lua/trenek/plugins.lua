@@ -29,8 +29,8 @@ vim.pack.add({
     { src = 'https://github.com/stevearc/overseer.nvim' }, -- Building Tool
 
     -- ikonki
-    { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
     { src = 'https://github.com/nvim-mini/mini.icons' },
+    { src = 'https://github.com/comfysage/adorn.nvim' }, -- ikonki w nvim-dir
 
     -- random
     { src = 'https://github.com/goolord/alpha-nvim' },
@@ -41,7 +41,10 @@ vim.pack.add({
     -- python
     { src = 'https://github.com/ajbucci/ipynb.nvim' },
     { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
+})
 
-    -- lean
-    { src = 'https://github.com/Julian/lean.nvim' },
+vim.pack.add({
+    { src = 'https://github.com/Julian/lean.nvim' }
+}, {
+    load = function() end
 })

@@ -1,6 +1,7 @@
 vim.filetype.add({
     extension = {
         asm = 'nasm', -- simple fix for nasm
+
         vert = 'glsl',
         frag = 'glsl',
         tesc = 'glsl',
@@ -13,4 +14,6 @@ vim.filetype.add({
     }
 })
 
-vim.lsp.enable('hls')
+vim.schedule(function()
+    vim.lsp.enable('hls')
+end)

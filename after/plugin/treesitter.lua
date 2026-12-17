@@ -1,17 +1,20 @@
-local treesitter = require('nvim-treesitter')
+vim.schedule(function()
+    local treesitter = require('nvim-treesitter')
 
-treesitter.install({
-    'c',
-    'cpp',
-    'lua',
-    'vim',
-    'vimdoc',
-    'markdown',
-    'gitcommit'
-})
+    treesitter.install({
+        'c',
+        'cpp',
+        'lua',
+        'vim',
+        'vimdoc',
+        'markdown',
+        'gitcommit'
+    })
+end)
 
 vim.api.nvim_create_autocmd('FileType', {
     callback = function()
+        local treesitter = require('nvim-treesitter')
         local ft = vim.bo.filetype
         local lang = vim.treesitter.language.get_lang(ft)
 
