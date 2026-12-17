@@ -1,4 +1,6 @@
-require("overseer").setup({
+local overseer = require('overseer')
+
+overseer.setup({
     dap = true
 })
 
@@ -16,12 +18,12 @@ constants.TAG = require('overseer.enum').new({
     'SELECT',
 })
 
-rawset(require('overseer'), 'TAG', constants.TAG)
+rawset(overseer, 'TAG', constants.TAG)
 
 local opts = { silent = true }
 
 vim.keymap.set('n', '<leader>ol', ':OverseerRun<cr>', opts)
-vim.keymap.set('n', '<leader>ot', function() require('overseer').toggle({ enter = false }) end, opts)
+vim.keymap.set('n', '<leader>ot', function() overseer.toggle({ enter = false }) end, opts)
 
 vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
     callback = function(args)
@@ -35,4 +37,11 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
         vim.keymap.set('n', '<leader>os', ':OverseerRun SELECT<cr>', opts2)
         vim.keymap.set('n', '<leader>oi', ':OverseerRun INTERPRET<cr>', opts2)
     end,
+})
+
+vim.api.nvim_create_autocmd('SessionWritePre', {
+    callback = function(_)
+        require('overseer').close()
+    end,
+    nested = true
 })
