@@ -18,6 +18,7 @@ return {
             require("overseer.cmake.tasks.run")(ctx),
             require("overseer.cmake.tasks.runArgs")(ctx),
             require("overseer.cmake.tasks.selectTarget")(ctx),
+            require("overseer.cmake.tasks.utils")(ctx),
             require("overseer.cmake.tasks.purge")(ctx),
         })
     end,

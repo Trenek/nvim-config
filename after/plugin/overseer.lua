@@ -16,6 +16,7 @@ constants.TAG = require('overseer.enum').new({
     'CONFIGURE',
     'INTERPRET',
     'SELECT',
+    'UTILS',
 })
 
 rawset(overseer, 'TAG', constants.TAG)
@@ -36,6 +37,7 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'FileType' }, {
         vim.keymap.set('n', '<leader>oc', ':OverseerRun CONFIGURE<cr>', opts2)
         vim.keymap.set('n', '<leader>os', ':OverseerRun SELECT<cr>', opts2)
         vim.keymap.set('n', '<leader>oi', ':OverseerRun INTERPRET<cr>', opts2)
+        vim.keymap.set('n', '<leader>ou', ':OverseerRun UTILS<cr>', opts2)
     end,
 })
 
