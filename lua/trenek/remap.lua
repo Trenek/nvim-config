@@ -1,13 +1,13 @@
 vim.g.mapleader = ' '
 vim.keymap.set('n', '<leader>cd', '<cmd>:lcd %:h<cr>')
 
-vim.keymap.set('n', '<A-down>', '<cmd>move +1<cr>=<Down>')
-vim.keymap.set('v', '<A-down>', ":move '>+1<cr>gv=gv")
-vim.keymap.set('i', '<A-down>', '<C-\\><C-o><cmd>move +1<cr><C-\\><C-o>=<Down>')
+vim.keymap.set('n', {'<A-down>', 'A-j'}, '<cmd>move +1<cr>==')
+vim.keymap.set('v', {'<A-down>', 'A-j'}, ":move '>+1<cr>gv=gv")
+vim.keymap.set('i', {'<A-down>', 'A-j'}, '<C-\\><C-o><cmd>move +1<cr><C-\\><C-o>==')
 
-vim.keymap.set('n', '<A-up>', '<cmd>move -2<cr>=<Down>')
-vim.keymap.set('v', '<A-up>', ":move '<-2<cr>gv=gv")
-vim.keymap.set('i', '<A-up>', '<C-\\><C-o><cmd>move -2<cr><C-\\><C-o>=<Down>')
+vim.keymap.set('n', {'<A-up>', 'A-k'}, '<cmd>move -2<cr>==')
+vim.keymap.set('v', {'<A-up>', 'A-k'}, ":move '<-2<cr>gv=gv")
+vim.keymap.set('i', {'<A-up>', 'A-k'}, '<C-\\><C-o><cmd>move -2<cr><C-\\><C-o>==')
 
 vim.keymap.set({'n', 'v'}, '<leader>y', '"+y')
 vim.keymap.set('n', '<leader>Y', '"+Y')
@@ -18,3 +18,9 @@ vim.keymap.set('n', '<leader>pu', vim.pack.update)
 vim.keymap.set('n', '<leader>u', vim.cmd.Undotree)
 
 vim.keymap.set('n', '=q', function() vim.cmd((vim.v.count == 0 and '.' or vim.v.count) .. 'cc') end)
+
+vim.keymap.set('n', '<C-w>Q', function()
+    for _ = 1, vim.v.count1 do
+        vim.cmd('wincmd q')
+    end
+end, { desc = "Quit n windows" })
