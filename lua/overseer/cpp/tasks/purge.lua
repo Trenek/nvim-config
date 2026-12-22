@@ -6,7 +6,7 @@ return function(ctx)
         builder = function()
             return {
                 name = 'C++: Purge ' .. ctx.name,
-                cmd = { 'rm', '-f', ctx.output },
+                cmd = { 'rm', '-f', ctx.dir },
                 cwd = ctx.cwd,
             }
         end,

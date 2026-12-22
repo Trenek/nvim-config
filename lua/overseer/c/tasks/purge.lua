@@ -6,7 +6,7 @@ return function(ctx)
         builder = function()
             return {
                 name = 'C: Purge ' .. ctx.name,
-                cmd = { 'rm', '-rf', ctx.output },
+                cmd = { 'rm', '-rf', ctx.dir },
                 cwd = ctx.cwd,
             }
         end,
