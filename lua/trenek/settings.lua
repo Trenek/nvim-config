@@ -39,6 +39,7 @@ vim.g.loaded_ruby_provider = 0
 
 -- interface
 vim.o.statusline = "%!v:lua.require('trenek.statusline')()"
+vim.o.tabline = "%!v:lua.require('trenek.tabline')()"
 
 -- ui2
 require('vim._core.ui2').enable({
