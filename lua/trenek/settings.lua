@@ -37,6 +37,9 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 
+-- interface
+vim.o.statusline = "%!v:lua.require('trenek.statusline')()"
+
 -- ui2
 require('vim._core.ui2').enable({
     enable = true,
