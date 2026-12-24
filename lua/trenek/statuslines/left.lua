@@ -3,14 +3,11 @@ local function windowNumber(win)
 end
 
 local function fileName(buf)
-    local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":t")
-    if name == "" then name = "[No Name]" end
+    local path = vim.api.nvim_buf_get_name(buf)
+    local category = vim.fn.isdirectory(path) == 1 and "directory" or "file"
+    local name = vim.fs.basename(vim.fs.normalize(path))
 
-    local icon = ""
-    local ok, mini_icons = pcall(require, "mini.icons")
-    if ok then
-        icon = mini_icons.get("file", name) .. " "
-    end
+    local icon = require("mini.icons").get(category, name) .. " "
 
     return icon .. "%#Normal#" .. name .. "%*"
 end
@@ -20,11 +17,10 @@ local function bufferNumber(buf)
 end
 
 local function fileStatus(buf)
-    local flags = ""
-    if vim.bo[buf].readonly or not vim.bo[buf].modifiable then flags = flags .. " %#DiagnosticError#" end
-    if vim.bo[buf].modified then flags = flags .. " %#DiagnosticWarn#●" end
+    local readonly = (vim.bo[buf].readonly or not vim.bo[buf].modifiable) and " %#DiagnosticError#" or ""
+    local modified = vim.bo[buf].modified and " %#DiagnosticWarn#●" or ""
 
-    return flags .. "%*"
+    return readonly .. modified .. "%*"
 end
 
 return function()
