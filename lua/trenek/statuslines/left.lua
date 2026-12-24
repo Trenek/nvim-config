@@ -5,7 +5,7 @@ end
 local function fileName(buf)
     local path = vim.api.nvim_buf_get_name(buf)
     local category = vim.fn.isdirectory(path) == 1 and "directory" or "file"
-    local name = vim.fs.basename(vim.fs.normalize(path))
+    local name = vim.fs.basename(vim.fs.normalize(path)):gsub("%%", "%%%%") -- gsub to fix file names
 
     local icon = require("mini.icons").get(category, name) .. " "
 
