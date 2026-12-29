@@ -79,6 +79,7 @@ local function refresh(path)
 end
 
 return {
+    yanked = {},
     notify = notify,
     doesExists = doesExists,
     entries = entries,
