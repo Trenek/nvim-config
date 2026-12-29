@@ -1,5 +1,7 @@
 vim.g.mapleader = ' '
-vim.keymap.set('n', '<leader>cd', '<cmd>:lcd %:h<cr>')
+vim.keymap.set('n', '<leader>cd', '<cmd>:cd %:h<cr>')
+vim.keymap.set('n', '<leader>tcd', '<cmd>:tcd %:h<cr>')
+vim.keymap.set('n', '<leader>lcd', '<cmd>:lcd %:h<cr>')
 
 vim.keymap.set('n', {'<A-down>', '<A-j>'}, '<cmd>move +1<cr>==')
 vim.keymap.set('v', {'<A-down>', '<A-j>'}, ":move '>+1<cr>gv=gv")
