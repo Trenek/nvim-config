@@ -30,24 +30,24 @@ local isGood = function(from, to, entry_name)
     return not problem
 end
 
-return function()
-    local lnum = vim.fn.line('.')
-    local entry = util.entries(0, lnum, lnum)[1]
-    local buf = vim.api.nvim_get_current_buf()
+return function(includesDefault)
+    return function()
+        local lnum = vim.fn.line('.')
+        local entry = util.entries(0, lnum, lnum)[1]
+        local buf = vim.api.nvim_get_current_buf()
 
-    if entry then
-        vim.ui.input({ prompt = 'Move to: ', default = entry.name, completion = 'file' }, function(value)
-            local to = getTo(value, entry, buf)
+        if entry then
+            local default = includesDefault and entry.name or ''
 
-            if to ~= nil and isGood(entry.path, to, entry.name) then
-                local ok, err = pcall(vim.lsp.util.rename, entry.path, to)
+            vim.ui.input({ prompt = 'Move to: ', default = default, completion = 'file' }, function(value)
+                local to = getTo(value, entry, buf)
 
-                if not ok then
-                    util.notify(tostring(err), vim.log.levels.ERROR)
+                if to ~= nil and isGood(entry.path, to, entry.name) then
+                    vim.lsp.util.rename(entry.name, to)
+
+                    util.refresh(to)
                 end
-
-                util.refresh(to)
-            end
-        end)
+            end)
+        end
     end
 end
