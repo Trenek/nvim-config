@@ -1,6 +1,7 @@
 require('trenek.remap')
 require('trenek.filetypes')
 
+require('trenek.startup')
 require('trenek.commandline')
 
 require('trenek.lsp')

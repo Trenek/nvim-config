@@ -178,7 +178,7 @@ local quotes = {
 return function()
     math.randomseed(os.clock())
 
-    local index = math.floor(math.random() * #quotes)
+    local index = math.random(1, #quotes)
 
-    return quotes[index + 1]
+    return quotes[index]
 end
