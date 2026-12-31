@@ -31,3 +31,7 @@ vim.keymap.set('n', '<C-w>Q', function()
         vim.cmd('wincmd q')
     end
 end, { desc = "Quit n windows" })
+
+vim.fn.setpos([['S]], { vim.fn.bufadd(vim.fn.stdpath('config') .. '/init.lua'), 1, 1, 0 })
+vim.fn.setpos([['P]], { vim.fn.bufadd(vim.fn.stdpath('config') .. '/lua/trenek/plugins.lua'), 1, 1, 0 })
+vim.fn.setpos([['T]], { vim.fn.bufadd(vim.fn.stdpath('config') .. '/lua/trenek/startup/init.lua'), 1, 1, 0 })

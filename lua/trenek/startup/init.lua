@@ -41,6 +41,38 @@ local buildCommand = function(command, desc)
     return buildLine { type, colon, commandBlock, enter, spaces, descBlock, spaces2 }
 end
 
+local buildMarkHint = function(marks, desc)
+    local type = { 'type  ' }
+
+    local markLength = 0
+    local markBlocks = vim.tbl_map(function(mark)
+        markLength = markLength + #mark
+        return { mark, 'Identifier' }
+    end, marks)
+    local comma = { ', ', 'SpecialKey' }
+
+    local length = #type[1] + markLength + (#marks - 1) * #comma[1]
+    local spaces = { (' '):rep(28 - length) }
+
+    local descBlock = { desc }
+    local spaces2 = { (' '):rep(16 - #desc) }
+
+    local result = { type }
+
+    table.insert(result, markBlocks[1])
+
+    for i = 2, #marks do
+        table.insert(result, comma)
+        table.insert(result, markBlocks[i])
+    end
+
+    table.insert(result, spaces)
+    table.insert(result, descBlock)
+    table.insert(result, spaces2)
+
+    return buildLine(result)
+end
+
 screen.setup(function()
     local version = vim.version()
     local major = version.major
@@ -72,7 +104,7 @@ screen.setup(function()
         buildCommand('checkhealth', 'to optimize Nvim'),
         buildCommand('q', 'to exit'),
         buildCommand('help', 'for help'),
-        buildCommand('tabe $MYVIMRC', 'to edit config'),
+        buildMarkHint({ [['S]], [['T]], [['P]] }, 'to config jump'),
         buildLine { { '────────────────────────────────────────────', 'NonText' } },
         buildCommand('help news', ('for v%s.%s notes'):format(major, minor)),
         buildLine { { '────────────────────────────────────────────', 'NonText' } },
@@ -90,8 +122,6 @@ screen.setup(function()
     }
 
     local flatten = function(arr) return vim.iter(arr):flatten():totable() end
-
-    vim.keymap.set('n', 's', '<Cmd>tabe $MYVIMRC<CR>', { buffer = 1, nowait = true })
 
     return {
         flatten { banner, newLine, versionBlock, info, newLine, quote },
