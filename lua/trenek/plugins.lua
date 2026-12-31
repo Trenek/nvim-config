@@ -4,10 +4,9 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.pack.add({
     -- kolorki
-    { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine-moon' },
     { src = 'https://github.com/morhetz/gruvbox' },
     { src = 'https://github.com/folke/tokyonight.nvim' },
-    { src = 'https://github.com/Rigellute/shades-of-purple.vim' },
+    { src = 'https://github.com/ray-x/aurora' },
 
     -- nice interface looks
     -- wybieracz
@@ -33,13 +32,13 @@ vim.pack.add({
     { src = 'https://github.com/comfysage/adorn.nvim' }, -- ikonki w nvim-dir
 
     -- random
-    { src = 'https://github.com/eandrju/cellular-automaton.nvim' },
-    { src = 'https://github.com/folke/which-key.nvim' },
+    { src = 'https://github.com/eandrju/cellular-automaton.nvim' }, -- funny
+    { src = 'https://github.com/folke/which-key.nvim' }, -- helpful
+    { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' }, -- pretty
     -- { src = 'https://github.com/dstein64/vim-startuptime' },
 
     -- python
     { src = 'https://github.com/ajbucci/ipynb.nvim' },
-    { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
 })
 
 vim.pack.add({
